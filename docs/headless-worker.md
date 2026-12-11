@@ -98,8 +98,10 @@ state. The general configuration default remains `read-only`; the dedicated
 Daytona example explicitly selects `external-sandbox`. `workspace-write` keeps
 inner controls for hosts that support them.
 
-Claude's `workspace-write` mode uses `acceptEdits`, which passed a real file-edit
-check. Other tool approvals can still be denied in noninteractive execution.
+Claude's `workspace-write` mode uses Claude Code's `auto` permission mode. Its
+classifier approves routine edits, shell commands and MCP calls such as Slack
+thread reads, and denies risky actions instead of prompting. `acceptEdits`
+refused every MCP call in noninteractive execution.
 
 ## Initial pilot qualification
 

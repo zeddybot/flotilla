@@ -41,7 +41,7 @@ def command(config, engine, native_id, *, first=False, spec=None):
             "--permission-mode",
             {
                 "read-only": "plan",
-                "workspace-write": "acceptEdits",
+                "workspace-write": "auto",
                 "external-sandbox": "bypassPermissions",
             }[policy],
         ]

@@ -33,7 +33,8 @@ def test_explicit_session_resume_and_permissions_are_preserved():
     assert "known-session" in argv and "chosen" in argv
     assert "--last" not in argv
     assert not any("bypass" in arg or "skip-permissions" in arg for arg in argv)
-    assert "acceptEdits" in command(config, "claude", "sid")
+    claude = command(config, "claude", "sid")
+    assert claude[claude.index("--permission-mode") + 1] == "auto"
     assert command(config, "codex", "sid")[1:] == ["app-server", "--listen", "stdio://"]
     params = codex_thread_options(
         {"permission_policy": "workspace-write", "model": "chosen", "effort": "high"}, "/work"
