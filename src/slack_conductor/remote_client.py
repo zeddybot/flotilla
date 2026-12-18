@@ -8,10 +8,10 @@ import threading
 import time
 
 from websockets.exceptions import WebSocketException
-from websockets.sync.client import connect
 
 from .conductor.journal import Unconfirmed
 from .headless.disk import DISK_WAIT_REASON, DiskPressure, is_disk_full
+from .relay_connection import connect_relay
 from .remote import MAX_MESSAGE, VERSION
 from .remote_journal import Receipts
 from .runtime import MUTATIONS, RUNTIME_VERSION, Unsupported, dispatch
@@ -112,7 +112,7 @@ def run_client(config, token, stop, *, conductor=None, runtime=None):
             heartbeat_stop = threading.Event()
             heartbeat = None
             try:
-                with connect(
+                with connect_relay(
                     config.server_url,
                     additional_headers={
                         "Authorization": "Bearer " + token,
