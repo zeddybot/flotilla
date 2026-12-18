@@ -8,11 +8,11 @@ from hashlib import sha256
 from pathlib import Path
 
 from websockets.exceptions import WebSocketException
-from websockets.sync.client import connect
 
 from .cli_config import CLIError, load_config
 from .config import remote_credentials, validate_server_url
 from .pairing import PROFILE_NAME
+from .relay_connection import connect_relay
 
 
 def _write_private(path: Path, content: str):
@@ -39,7 +39,7 @@ def _read_pending(path):
 def _exchange(server_url, path, headers):
     endpoint = validate_server_url(server_url)._replace(path=path, query="").geturl()
     try:
-        with connect(
+        with connect_relay(
             endpoint,
             additional_headers=headers,
             open_timeout=10,
